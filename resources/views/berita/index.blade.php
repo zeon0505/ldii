@@ -38,9 +38,21 @@
                 </div>
             </div>
             <div class="p-5 flex-1 flex flex-col">
-                <p class="text-xs text-gray-400 mb-2">
-                    {{ $berita->published_at?->translatedFormat('d F Y') ?? $berita->created_at->translatedFormat('d F Y') }}
-                </p>
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-400 mb-2">
+                    <span class="inline-flex items-center gap-1">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        {{ $berita->formattedTimestamp() }}
+                    </span>
+                    <span class="inline-flex items-center gap-1">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                        </svg>
+                        {{ number_format($berita->views ?? 0) }}x dibaca
+                    </span>
+                </div>
                 <h3 class="font-bold text-gray-900 text-base mb-2 line-clamp-2 group-hover:text-teal-700 transition-colors">
                     {{ $berita->judul }}
                 </h3>

@@ -17,6 +17,7 @@ class BeritaController extends Controller
     public function show(string $slug): View
     {
         $berita = Berita::where('slug', $slug)->where('is_published', true)->firstOrFail();
+        $berita->increment('views');
         $beritaTerkait = Berita::published()->where('id', '!=', $berita->id)->limit(3)->get();
 
         return view('berita.show', compact('berita', 'beritaTerkait'));

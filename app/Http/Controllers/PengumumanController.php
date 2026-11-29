@@ -17,6 +17,7 @@ class PengumumanController extends Controller
     public function show(Pengumuman $pengumuman): View
     {
         abort_unless($pengumuman->is_published, 404);
+        $pengumuman->increment('views');
 
         return view('pengumuman.show', compact('pengumuman'));
     }
