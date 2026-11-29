@@ -105,7 +105,7 @@
     <div id="sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-20 lg:hidden hidden" onclick="toggleSidebar()"></div>
 
     {{-- ═══════════════════ MAIN CONTENT ═══════════════════ --}}
-    <div class="flex-1 lg:ml-64 flex flex-col min-h-screen">
+    <div class="flex-1 min-w-0 lg:ml-64 flex flex-col min-h-screen">
         {{-- Top Bar --}}
         <header class="bg-white shadow-sm sticky top-0 z-10">
             <div class="flex items-center justify-between gap-3 px-4 sm:px-6 py-3 sm:py-4">

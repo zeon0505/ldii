@@ -76,34 +76,34 @@
         </svg>
         Aksi Cepat
     </h3>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
         <a href="{{ route('admin.berita.create') }}"
-           class="btn-primary text-xs sm:text-sm justify-center">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+           class="btn-primary text-xs sm:text-sm justify-center px-2.5 py-2.5 sm:px-5 sm:py-2.5">
+            <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
             </svg>
-            Tambah Berita
+            <span class="truncate">Tambah Berita</span>
         </a>
         <a href="{{ route('admin.pengumuman.create') }}"
-           class="btn-secondary text-xs sm:text-sm justify-center">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+           class="btn-secondary text-xs sm:text-sm justify-center px-2.5 py-2.5 sm:px-5 sm:py-2.5">
+            <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
             </svg>
-            Tambah Pengumuman
+            <span class="truncate">Pengumuman</span>
         </a>
         <a href="{{ route('admin.berita.index') }}"
-           class="btn-secondary text-xs sm:text-sm justify-center">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+           class="btn-secondary text-xs sm:text-sm justify-center px-2.5 py-2.5 sm:px-5 sm:py-2.5">
+            <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
             </svg>
-            Kelola Berita
+            <span class="truncate">Kelola Berita</span>
         </a>
         <a href="{{ route('admin.kategori.index') }}"
-           class="btn-secondary text-xs sm:text-sm justify-center">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+           class="btn-secondary text-xs sm:text-sm justify-center px-2.5 py-2.5 sm:px-5 sm:py-2.5">
+            <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
             </svg>
-            Kelola Kategori
+            <span class="truncate">Kelola Kategori</span>
         </a>
     </div>
 </div>
@@ -121,7 +121,44 @@
             Lihat semua &rarr;
         </a>
     </div>
-    <div class="overflow-x-auto">
+    {{-- Mobile Cards (tanpa geser horizontal) --}}
+    <div class="sm:hidden divide-y divide-gray-100">
+        @forelse($beritaTerbaru as $berita)
+        <div class="p-4">
+            <div class="flex items-start justify-between gap-2 mb-2">
+                <p class="font-semibold text-gray-800 text-sm line-clamp-2 leading-snug">{{ $berita->judul }}</p>
+                @if($berita->is_published)
+                    <span class="inline-flex items-center gap-1 bg-green-100 text-green-700 text-[11px] font-semibold px-2 py-0.5 rounded-full flex-shrink-0">
+                        <span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span> Published
+                    </span>
+                @else
+                    <span class="inline-flex items-center gap-1 bg-gray-100 text-gray-600 text-[11px] font-semibold px-2 py-0.5 rounded-full flex-shrink-0">
+                        <span class="w-1.5 h-1.5 bg-gray-400 rounded-full"></span> Draft
+                    </span>
+                @endif
+            </div>
+            <div class="flex items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-2 text-gray-500">
+                    <span class="badge">{{ ucfirst($berita->kategori) }}</span>
+                    <span>{{ $berita->created_at->format('d/m/Y') }}</span>
+                </div>
+                <div class="flex items-center gap-3 flex-shrink-0">
+                    <a href="{{ route('admin.berita.edit', $berita) }}" class="text-teal-600 font-semibold">Edit</a>
+                    <form method="POST" action="{{ route('admin.berita.destroy', $berita) }}"
+                          onsubmit="return confirm('Hapus berita ini?')">
+                        @csrf @method('DELETE')
+                        <button type="submit" class="text-red-500 font-semibold">Hapus</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        @empty
+        <div class="px-4 py-8 text-center text-gray-400 text-sm">Belum ada berita</div>
+        @endforelse
+    </div>
+
+    {{-- Desktop Table --}}
+    <div class="hidden sm:block overflow-x-auto">
         <table class="w-full text-sm">
             <thead class="bg-gray-50">
                 <tr>

@@ -16,7 +16,48 @@
 </div>
 
 <div class="bg-white rounded-xl sm:rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-    <div class="overflow-x-auto">
+    {{-- Mobile Cards --}}
+    <div class="sm:hidden divide-y divide-gray-100">
+        @forelse($pengumumans as $pengumuman)
+        <div class="p-4">
+            <div class="flex items-start justify-between gap-2 mb-2">
+                <p class="font-semibold text-gray-800 text-sm line-clamp-2 leading-snug">{{ $pengumuman->judul }}</p>
+                @if($pengumuman->is_published)
+                    <span class="inline-flex items-center gap-1 bg-green-100 text-green-700 text-[11px] font-semibold px-2 py-0.5 rounded-full flex-shrink-0">
+                        <span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span> Published
+                    </span>
+                @else
+                    <span class="inline-flex items-center gap-1 bg-gray-100 text-gray-600 text-[11px] font-semibold px-2 py-0.5 rounded-full flex-shrink-0">
+                        <span class="w-1.5 h-1.5 bg-gray-400 rounded-full"></span> Draft
+                    </span>
+                @endif
+            </div>
+            <div class="flex items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-2.5 text-gray-500">
+                    <span>{{ $pengumuman->created_at->format('d/m/Y') }}</span>
+                    @if($pengumuman->lampiran)
+                        <a href="{{ asset('storage/' . $pengumuman->lampiran) }}" target="_blank" class="text-teal-600 font-medium">Lampiran</a>
+                    @endif
+                </div>
+                <div class="flex items-center gap-3 flex-shrink-0">
+                    <a href="{{ route('admin.pengumuman.edit', $pengumuman) }}" class="text-teal-600 font-semibold">Edit</a>
+                    <form method="POST" action="{{ route('admin.pengumuman.destroy', $pengumuman) }}"
+                          onsubmit="return confirm('Hapus pengumuman ini?')">
+                        @csrf @method('DELETE')
+                        <button type="submit" class="text-red-500 font-semibold">Hapus</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        @empty
+        <div class="px-4 py-12 text-center text-gray-400 text-sm">
+            Belum ada pengumuman. <a href="{{ route('admin.pengumuman.create') }}" class="text-teal-600 font-medium">Tambah sekarang &rarr;</a>
+        </div>
+        @endforelse
+    </div>
+
+    {{-- Desktop Table --}}
+    <div class="hidden sm:block overflow-x-auto">
         <table class="w-full text-sm">
             <thead class="bg-gray-50">
                 <tr>

@@ -16,7 +16,58 @@
 </div>
 
 <div class="bg-white rounded-xl sm:rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-    <div class="overflow-x-auto">
+    {{-- Mobile Cards --}}
+    <div class="sm:hidden divide-y divide-gray-100">
+        @forelse($beritas as $berita)
+        <div class="p-4 flex gap-3">
+            <div class="w-16 h-14 rounded-lg overflow-hidden bg-teal-50 flex-shrink-0">
+                @if($berita->thumbnail)
+                    <img src="{{ asset('storage/' . $berita->thumbnail) }}" alt="" class="w-full h-full object-cover">
+                @else
+                    <div class="w-full h-full gradient-teal flex items-center justify-center text-white">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
+                        </svg>
+                    </div>
+                @endif
+            </div>
+            <div class="flex-1 min-w-0">
+                <p class="font-semibold text-gray-800 text-sm line-clamp-2 leading-snug">{{ $berita->judul }}</p>
+                <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+                    <span class="badge">{{ ucfirst($berita->kategori) }}</span>
+                    @if($berita->is_published)
+                        <span class="inline-flex items-center gap-1 bg-green-100 text-green-700 text-[11px] font-semibold px-2 py-0.5 rounded-full">
+                            <span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span> Published
+                        </span>
+                    @else
+                        <span class="inline-flex items-center gap-1 bg-gray-100 text-gray-600 text-[11px] font-semibold px-2 py-0.5 rounded-full">
+                            <span class="w-1.5 h-1.5 bg-gray-400 rounded-full"></span> Draft
+                        </span>
+                    @endif
+                    <span class="text-xs text-gray-400">{{ $berita->created_at->format('d/m/Y') }}</span>
+                </div>
+                <div class="flex items-center gap-3 mt-2 text-xs">
+                    @if($berita->is_published)
+                        <a href="{{ route('berita.show', $berita->slug) }}" target="_blank" class="text-blue-600 font-semibold">Lihat</a>
+                    @endif
+                    <a href="{{ route('admin.berita.edit', $berita) }}" class="text-teal-600 font-semibold">Edit</a>
+                    <form method="POST" action="{{ route('admin.berita.destroy', $berita) }}"
+                          onsubmit="return confirm('Yakin hapus berita: {{ addslashes($berita->judul) }}?')">
+                        @csrf @method('DELETE')
+                        <button type="submit" class="text-red-500 font-semibold">Hapus</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        @empty
+        <div class="px-4 py-12 text-center text-gray-400 text-sm">
+            Belum ada berita. <a href="{{ route('admin.berita.create') }}" class="text-teal-600 font-medium">Tambah sekarang &rarr;</a>
+        </div>
+        @endforelse
+    </div>
+
+    {{-- Desktop Table --}}
+    <div class="hidden sm:block overflow-x-auto">
         <table class="w-full text-sm">
             <thead class="bg-gray-50">
                 <tr>
