@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <circle cx="60" cy="60" r="56" fill="#0F766E" stroke="#CCFBF1" stroke-width="4"/>
+  <circle cx="60" cy="60" r="46" fill="none" stroke="#14B8A6" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <path d="M60 22L72 34H86V48L98 60L86 72V86H72L60 98L48 86H34V72L22 60L34 48V34H48L60 22Z" fill="#0D9488" stroke="#99F6E4" stroke-width="2"/>
+  <circle cx="60" cy="60" r="24" fill="#FFFFFF"/>
+  <text x="60" y="65" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="16" fill="#0F766E" letter-spacing="1">LDII</text>
+</svg>
+
