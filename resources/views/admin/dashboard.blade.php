@@ -145,7 +145,7 @@
                 <div class="flex items-center gap-3 flex-shrink-0">
                     <a href="{{ route('admin.berita.edit', $berita) }}" class="text-teal-600 font-semibold">Edit</a>
                     <form method="POST" action="{{ route('admin.berita.destroy', $berita) }}"
-                          onsubmit="return confirm('Hapus berita ini?')">
+                          data-confirm="Hapus berita ini?">
                         @csrf @method('DELETE')
                         <button type="submit" class="text-red-500 font-semibold">Hapus</button>
                     </form>
@@ -195,7 +195,7 @@
                             <a href="{{ route('admin.berita.edit', $berita) }}"
                                class="text-teal-600 hover:text-teal-800 font-medium text-xs">Edit</a>
                             <form method="POST" action="{{ route('admin.berita.destroy', $berita) }}"
-                                  onsubmit="return confirm('Hapus berita ini?')">
+                                  data-confirm="Hapus berita ini?">
                                 @csrf @method('DELETE')
                                 <button type="submit" class="text-red-500 hover:text-red-700 text-xs font-medium">Hapus</button>
                             </form>

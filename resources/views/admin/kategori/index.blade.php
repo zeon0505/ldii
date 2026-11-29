@@ -43,7 +43,7 @@
                            class="text-teal-600 hover:text-teal-800 text-xs font-semibold">Edit</a>
                         @if($kategori->beritas_count === 0)
                         <form method="POST" action="{{ route('admin.kategori.destroy', $kategori) }}"
-                              onsubmit="return confirm('Hapus kategori: {{ addslashes($kategori->nama) }}?')">
+                              data-confirm="Hapus kategori: {{ $kategori->nama }}?">
                             @csrf @method('DELETE')
                             <button type="submit" class="text-red-500 hover:text-red-700 text-xs font-semibold">Hapus</button>
                         </form>
@@ -83,7 +83,7 @@
                                    class="text-teal-600 hover:text-teal-800 text-xs font-semibold">Edit</a>
                                 @if($kategori->beritas_count === 0)
                                 <form method="POST" action="{{ route('admin.kategori.destroy', $kategori) }}"
-                                      onsubmit="return confirm('Hapus kategori: {{ addslashes($kategori->nama) }}?')">
+                                      data-confirm="Hapus kategori: {{ $kategori->nama }}?">
                                     @csrf @method('DELETE')
                                     <button type="submit" class="text-red-500 hover:text-red-700 text-xs font-semibold">Hapus</button>
                                 </form>

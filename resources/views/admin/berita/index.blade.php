@@ -52,7 +52,7 @@
                     @endif
                     <a href="{{ route('admin.berita.edit', $berita) }}" class="text-teal-600 font-semibold">Edit</a>
                     <form method="POST" action="{{ route('admin.berita.destroy', $berita) }}"
-                          onsubmit="return confirm('Yakin hapus berita: {{ addslashes($berita->judul) }}?')">
+                          data-confirm="Yakin hapus berita: {{ $berita->judul }}?">
                         @csrf @method('DELETE')
                         <button type="submit" class="text-red-500 font-semibold">Hapus</button>
                     </form>
@@ -133,7 +133,7 @@
                                 Edit
                             </a>
                             <form method="POST" action="{{ route('admin.berita.destroy', $berita) }}"
-                                  onsubmit="return confirm('Yakin hapus berita: {{ addslashes($berita->judul) }}?')">
+                                  data-confirm="Yakin hapus berita: {{ $berita->judul }}?">
                                 @csrf @method('DELETE')
                                 <button type="submit" class="text-red-500 hover:text-red-700 text-xs font-medium inline-flex items-center gap-1">
                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

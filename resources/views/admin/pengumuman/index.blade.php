@@ -42,7 +42,7 @@
                 <div class="flex items-center gap-3 flex-shrink-0">
                     <a href="{{ route('admin.pengumuman.edit', $pengumuman) }}" class="text-teal-600 font-semibold">Edit</a>
                     <form method="POST" action="{{ route('admin.pengumuman.destroy', $pengumuman) }}"
-                          onsubmit="return confirm('Hapus pengumuman ini?')">
+                          data-confirm="Hapus pengumuman ini?">
                         @csrf @method('DELETE')
                         <button type="submit" class="text-red-500 font-semibold">Hapus</button>
                     </form>
@@ -109,7 +109,7 @@
                                 Edit
                             </a>
                             <form method="POST" action="{{ route('admin.pengumuman.destroy', $pengumuman) }}"
-                                  onsubmit="return confirm('Hapus pengumuman ini?')">
+                                  data-confirm="Hapus pengumuman ini?">
                                 @csrf @method('DELETE')
                                 <button type="submit" class="text-red-500 hover:text-red-700 text-xs font-medium inline-flex items-center gap-1">
                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -154,6 +154,36 @@
     </div>
 </div>
 
+{{-- ═══════════════════ CUSTOM CONFIRM MODAL ═══════════════════ --}}
+<div id="confirm-modal"
+     class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-gray-900/50 backdrop-blur-xs transition-opacity duration-200"
+     role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div id="confirm-modal-card"
+         class="bg-white rounded-2xl shadow-xl border border-gray-100 max-w-sm w-full p-6 transform scale-95 opacity-0 transition-all duration-200">
+        <div class="flex flex-col items-center text-center">
+            <div class="w-12 h-12 rounded-full bg-red-50 text-red-600 flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                </svg>
+            </div>
+            <h3 id="confirm-modal-title" class="text-lg font-bold text-gray-800">Konfirmasi Hapus</h3>
+            <p id="confirm-modal-message" class="text-sm text-gray-500 mt-1.5 leading-relaxed">
+                Apakah Anda yakin ingin menghapus data ini?
+            </p>
+        </div>
+        <div class="grid grid-cols-2 gap-3 mt-6">
+            <button type="button" id="confirm-modal-cancel"
+                    class="px-4 py-2.5 rounded-xl border border-gray-200 text-gray-700 hover:bg-gray-50 font-semibold text-sm transition-colors">
+                Batal
+            </button>
+            <button type="button" id="confirm-modal-ok"
+                    class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-sm transition-colors shadow-sm">
+                Ya, Hapus
+            </button>
+        </div>
+    </div>
+</div>
+
 <script>
     function toggleSidebar() {
         const sidebar = document.getElementById('sidebar');
@@ -167,6 +197,66 @@
         const flash = document.getElementById('flash-success');
         if (flash) flash.style.display = 'none';
     }, 5000);
+
+    // Custom confirmation modal for forms with data-confirm
+    (() => {
+        const modal = document.getElementById('confirm-modal');
+        const card = document.getElementById('confirm-modal-card');
+        const messageEl = document.getElementById('confirm-modal-message');
+        const cancelBtn = document.getElementById('confirm-modal-cancel');
+        const okBtn = document.getElementById('confirm-modal-ok');
+        let pendingForm = null;
+
+        function openConfirmModal(form) {
+            pendingForm = form;
+            messageEl.textContent = form.dataset.confirm || 'Apakah Anda yakin ingin menghapus data ini?';
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            requestAnimationFrame(() => {
+                card.classList.remove('scale-95', 'opacity-0');
+                card.classList.add('scale-100', 'opacity-100');
+            });
+            okBtn.focus();
+        }
+
+        function closeConfirmModal() {
+            card.classList.remove('scale-100', 'opacity-100');
+            card.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                pendingForm = null;
+            }, 150);
+        }
+
+        document.addEventListener('submit', (e) => {
+            const form = e.target;
+            if (form instanceof HTMLFormElement && form.dataset.confirm && !form.dataset.confirmed) {
+                e.preventDefault();
+                openConfirmModal(form);
+            }
+        });
+
+        okBtn.addEventListener('click', () => {
+            if (!pendingForm) return;
+            const formToSubmit = pendingForm;
+            formToSubmit.dataset.confirmed = 'true';
+            closeConfirmModal();
+            formToSubmit.submit();
+        });
+
+        cancelBtn.addEventListener('click', closeConfirmModal);
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeConfirmModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeConfirmModal();
+            }
+        });
+    })();
 </script>
 
 @stack('scripts')
