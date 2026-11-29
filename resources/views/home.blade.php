@@ -37,7 +37,7 @@
 </section>
 
 {{-- ═══════════════════ BERITA CAROUSEL ═══════════════════ --}}
-<section class="py-14 bg-white">
+<section class="py-14 bg-white overflow-x-hidden">
     <div class="max-w-7xl mx-auto px-4">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
             <div>
@@ -98,8 +98,8 @@
                 @endforeach
             </div>
             <div class="swiper-pagination"></div>
-            <div class="swiper-button-prev"></div>
-            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev !hidden sm:!flex"></div>
+            <div class="swiper-button-next !hidden sm:!flex"></div>
         </div>
         @else
         <div class="text-center py-12 border border-dashed border-gray-200 rounded-xl text-gray-400">
@@ -176,6 +176,24 @@
     .swiper-button-prev, .swiper-button-next { top: 40% !important; }
     .swiper-button-prev::after, .swiper-button-next::after { font-size: 1.15rem !important; font-weight: bold; }
 
+    @media (max-width: 639px) {
+        .berita-swiper {
+            overflow: visible;
+            padding-left: 4px;
+            padding-right: 4px;
+        }
+        .berita-swiper .swiper-slide {
+            transform: scale(0.88);
+            opacity: 0.65;
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+            transform-origin: center center;
+        }
+        .berita-swiper .swiper-slide-active {
+            transform: scale(1);
+            opacity: 1;
+            z-index: 2;
+        }
+    }
 </style>
 @endpush
 
@@ -184,15 +202,25 @@
     const beritaSwiperEl = document.querySelector('.berita-swiper');
     if (beritaSwiperEl) {
         new Swiper(beritaSwiperEl, {
-            slidesPerView: 1,
-            spaceBetween: 20,
+            slidesPerView: 1.22,
+            centeredSlides: true,
+            spaceBetween: 12,
+            speed: 450,
             loop: beritaSwiperEl.dataset.loop === 'true',
             autoplay: { delay: 5000, disableOnInteraction: false },
             pagination: { el: '.swiper-pagination', clickable: true },
             navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
             breakpoints: {
-                640: { slidesPerView: 2 },
-                1024: { slidesPerView: 3 },
+                640: {
+                    slidesPerView: 2,
+                    centeredSlides: false,
+                    spaceBetween: 20,
+                },
+                1024: {
+                    slidesPerView: 3,
+                    centeredSlides: false,
+                    spaceBetween: 20,
+                },
             }
         });
     }
