@@ -16,8 +16,8 @@
     </div>
 </div>
 
-<div class="max-w-7xl mx-auto px-4 py-10 sm:py-14">
-    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 sm:p-10">
+<div class="max-w-7xl mx-auto px-3 sm:px-4 py-8 sm:py-14">
+    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-3 sm:p-10">
 
         {{-- ═══════════════════════ I. DEWAN PENASIHAT ═══════════════════════ --}}
         <div class="flex flex-col items-center">
@@ -35,15 +35,17 @@
             ])
 
             {{-- Connector vertical --}}
-            <div class="w-0.5 h-7 bg-gray-300 my-1"></div>
+            <div class="w-0.5 h-5 sm:h-7 bg-gray-300 mt-1"></div>
 
-            {{-- Horizontal branch bar (desktop) --}}
-            <div class="hidden md:block w-full max-w-3xl h-0.5 bg-gray-300"></div>
+            {{-- Horizontal branch bar --}}
+            <div class="w-full max-w-3xl flex justify-center">
+                <div class="w-2/3 h-0.5 bg-gray-300"></div>
+            </div>
 
             {{-- Level 2: Wakil Ketua & Sekretaris Dewan Penasihat --}}
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-8 w-full max-w-3xl">
+            <div class="grid grid-cols-3 gap-2 sm:gap-6 md:gap-8 w-full max-w-3xl">
                 <div class="flex flex-col items-center">
-                    <div class="hidden md:block w-0.5 h-6 bg-gray-300"></div>
+                    <div class="w-0.5 h-4 sm:h-6 bg-gray-300"></div>
                     @include('organisasi.partials.pengurus-node', [
                         'foto' => '2. K.H. Suratmin, S.Sos. (Wakil Ketua Dewan Penasihat).jpeg',
                         'jabatan' => 'Wakil Ketua Dewan Penasihat',
@@ -52,7 +54,7 @@
                     ])
                 </div>
                 <div class="flex flex-col items-center">
-                    <div class="hidden md:block w-0.5 h-6 bg-gray-300"></div>
+                    <div class="w-0.5 h-4 sm:h-6 bg-gray-300"></div>
                     @include('organisasi.partials.pengurus-node', [
                         'foto' => '3. K.H. Teguh Saroso, S.Pd. (Wakil Ketua Dewan Penasihat).jpeg',
                         'jabatan' => 'Wakil Ketua Dewan Penasihat',
@@ -61,7 +63,7 @@
                     ])
                 </div>
                 <div class="flex flex-col items-center">
-                    <div class="hidden md:block w-0.5 h-6 bg-gray-300"></div>
+                    <div class="w-0.5 h-4 sm:h-6 bg-gray-300"></div>
                     @include('organisasi.partials.pengurus-node', [
                         'foto' => '4. K.H. Kardi, S.I.P (Sekretaris Dewan Penasihat).jpeg',
                         'jabatan' => 'Sekretaris Dewan Penasihat',
@@ -72,13 +74,15 @@
             </div>
 
             {{-- Connector vertical --}}
-            <div class="w-0.5 h-7 bg-gray-300 mt-4 mb-1"></div>
-            <div class="hidden md:block w-full max-w-3xl h-0.5 bg-gray-300"></div>
+            <div class="w-0.5 h-5 sm:h-7 bg-gray-300 mt-4"></div>
+            <div class="w-full max-w-3xl flex justify-center">
+                <div class="w-2/3 h-0.5 bg-gray-300"></div>
+            </div>
 
             {{-- Level 3: Anggota Dewan Penasihat --}}
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-8 w-full max-w-3xl">
+            <div class="grid grid-cols-3 gap-2 sm:gap-6 md:gap-8 w-full max-w-3xl">
                 <div class="flex flex-col items-center">
-                    <div class="hidden md:block w-0.5 h-6 bg-gray-300"></div>
+                    <div class="w-0.5 h-4 sm:h-6 bg-gray-300"></div>
                     @include('organisasi.partials.pengurus-node', [
                         'foto' => '5. K.H. Sunadi Ali Musthafa (Anggota Dewan Penasihat).jpeg',
                         'jabatan' => 'Anggota Dewan Penasihat',
@@ -87,7 +91,7 @@
                     ])
                 </div>
                 <div class="flex flex-col items-center">
-                    <div class="hidden md:block w-0.5 h-6 bg-gray-300"></div>
+                    <div class="w-0.5 h-4 sm:h-6 bg-gray-300"></div>
                     @include('organisasi.partials.pengurus-node', [
                         'foto' => '6. K.H. Muhammad Sunardi (Anggota Dewan Penasihat).jpeg',
                         'jabatan' => 'Anggota Dewan Penasihat',
@@ -96,7 +100,7 @@
                     ])
                 </div>
                 <div class="flex flex-col items-center">
-                    <div class="hidden md:block w-0.5 h-6 bg-gray-300"></div>
+                    <div class="w-0.5 h-4 sm:h-6 bg-gray-300"></div>
                     @include('organisasi.partials.pengurus-node', [
                         'foto' => '7. H. Joko Santoso HP (Anggota Dewan Penasihat).jpeg',
                         'jabatan' => 'Anggota Dewan Penasihat',
@@ -127,13 +131,15 @@
                 'size' => 'lg',
             ])
 
-            <div class="w-0.5 h-7 bg-gray-300 my-1"></div>
-            <div class="hidden md:block w-full max-w-3xl h-0.5 bg-gray-300"></div>
+            <div class="w-0.5 h-5 sm:h-7 bg-gray-300 mt-1"></div>
+            <div class="w-full max-w-3xl flex justify-center">
+                <div class="w-2/3 h-0.5 bg-gray-300"></div>
+            </div>
 
             {{-- Level 5: Wakil Ketua DPD (3) --}}
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-8 w-full max-w-3xl">
+            <div class="grid grid-cols-3 gap-2 sm:gap-6 md:gap-8 w-full max-w-3xl">
                 <div class="flex flex-col items-center">
-                    <div class="hidden md:block w-0.5 h-6 bg-gray-300"></div>
+                    <div class="w-0.5 h-4 sm:h-6 bg-gray-300"></div>
                     @include('organisasi.partials.pengurus-node', [
                         'foto' => '9. H. Suryo Suminto (Wakil Ketua DPD).jpeg',
                         'jabatan' => 'Wakil Ketua DPD',
@@ -142,7 +148,7 @@
                     ])
                 </div>
                 <div class="flex flex-col items-center">
-                    <div class="hidden md:block w-0.5 h-6 bg-gray-300"></div>
+                    <div class="w-0.5 h-4 sm:h-6 bg-gray-300"></div>
                     @include('organisasi.partials.pengurus-node', [
                         'foto' => '10. H. Sarwo (Wakil Ketua DPD).png',
                         'jabatan' => 'Wakil Ketua DPD',
@@ -151,7 +157,7 @@
                     ])
                 </div>
                 <div class="flex flex-col items-center">
-                    <div class="hidden md:block w-0.5 h-6 bg-gray-300"></div>
+                    <div class="w-0.5 h-4 sm:h-6 bg-gray-300"></div>
                     @include('organisasi.partials.pengurus-node', [
                         'foto' => '11. Agung Susanto, S.E. (Wakil Ketua DPD).jpeg',
                         'jabatan' => 'Wakil Ketua DPD',
@@ -161,25 +167,29 @@
                 </div>
             </div>
 
-            <div class="w-0.5 h-7 bg-gray-300 mt-4 mb-1"></div>
-            <div class="hidden lg:block w-full max-w-5xl h-0.5 bg-gray-300"></div>
+            <div class="w-0.5 h-5 sm:h-7 bg-gray-300 mt-4"></div>
+            <div class="w-full max-w-5xl flex justify-center">
+                <div class="w-1/2 h-0.5 bg-gray-300"></div>
+            </div>
 
             {{-- Level 6: Sekretaris & Bendahara (2 branches side by side) --}}
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 w-full max-w-5xl mt-4 lg:mt-0">
+            <div class="grid grid-cols-2 gap-3 sm:gap-8 lg:gap-10 w-full max-w-5xl">
                 {{-- Branch Sekretaris --}}
                 <div class="flex flex-col items-center">
-                    <div class="hidden lg:block w-0.5 h-6 bg-gray-300"></div>
+                    <div class="w-0.5 h-4 sm:h-6 bg-gray-300"></div>
                     @include('organisasi.partials.pengurus-node', [
                         'foto' => '12. Nur Wahid Abdurrohim (Sekretaris DPD).jpeg',
                         'jabatan' => 'Sekretaris DPD',
                         'nama' => 'Nur Wahid Abdurrohim',
                         'tier' => 'sekben',
                     ])
-                    <div class="w-0.5 h-6 bg-gray-300 my-1"></div>
-                    <div class="hidden sm:block w-64 h-0.5 bg-gray-300"></div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full max-w-md mt-2 sm:mt-0">
+                    <div class="w-0.5 h-4 sm:h-6 bg-gray-300 mt-1"></div>
+                    <div class="w-full max-w-md flex justify-center">
+                        <div class="w-1/2 h-0.5 bg-gray-300"></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-1.5 sm:gap-6 w-full max-w-md">
                         <div class="flex flex-col items-center">
-                            <div class="hidden sm:block w-0.5 h-5 bg-gray-300"></div>
+                            <div class="w-0.5 h-4 sm:h-5 bg-gray-300"></div>
                             @include('organisasi.partials.pengurus-node', [
                                 'foto' => '13. Ibnu Asmoro D A Y, S.Sos. (Wakil Sekretaris DPD).jpeg',
                                 'jabatan' => 'Wakil Sekretaris DPD',
@@ -188,7 +198,7 @@
                             ])
                         </div>
                         <div class="flex flex-col items-center">
-                            <div class="hidden sm:block w-0.5 h-5 bg-gray-300"></div>
+                            <div class="w-0.5 h-4 sm:h-5 bg-gray-300"></div>
                             @include('organisasi.partials.pengurus-node', [
                                 'foto' => '14. Sunarno, S.Pd. (Wakil Sekretaris DPD).jpeg',
                                 'jabatan' => 'Wakil Sekretaris DPD',
@@ -201,14 +211,14 @@
 
                 {{-- Branch Bendahara --}}
                 <div class="flex flex-col items-center">
-                    <div class="hidden lg:block w-0.5 h-6 bg-gray-300"></div>
+                    <div class="w-0.5 h-4 sm:h-6 bg-gray-300"></div>
                     @include('organisasi.partials.pengurus-node', [
                         'foto' => '15. Dwi Kurniawan, S.E. (Bendahara DPD).jpeg',
                         'jabatan' => 'Bendahara DPD',
                         'nama' => 'Dwi Kurniawan, S.E.',
                         'tier' => 'sekben',
                     ])
-                    <div class="w-0.5 h-6 bg-gray-300 my-1"></div>
+                    <div class="w-0.5 h-4 sm:h-6 bg-gray-300 my-1"></div>
                     @include('organisasi.partials.pengurus-node', [
                         'foto' => '16. H. Aris Setiawan, S.H. (Wakil Bendahara DPD).jpeg',
                         'jabatan' => 'Wakil Bendahara DPD',
@@ -341,8 +351,10 @@
                 <div class="w-0.5 h-6 bg-gray-300 my-1"></div>
 
                 @if(count($bagian['anggota']) > 1)
-                    <div class="w-40 h-0.5 bg-gray-300"></div>
-                    <div class="grid grid-cols-2 gap-4 w-full">
+                    <div class="w-full flex justify-center">
+                        <div class="w-1/2 h-0.5 bg-gray-300"></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 sm:gap-4 w-full">
                         @foreach($bagian['anggota'] as $anggota)
                         <div class="flex flex-col items-center">
                             <div class="w-0.5 h-5 bg-gray-300"></div>
