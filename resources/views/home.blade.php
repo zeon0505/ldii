@@ -55,7 +55,7 @@
         </div>
 
         @if($beritas->isNotEmpty())
-        <div class="swiper berita-swiper" data-loop="{{ $beritas->count() > 3 ? 'true' : 'false' }}">
+        <div class="swiper berita-swiper" data-count="{{ $beritas->count() }}">
             <div class="swiper-wrapper pb-10">
                 @foreach($beritas as $berita)
                 <div class="swiper-slide h-auto">
@@ -98,8 +98,8 @@
                 @endforeach
             </div>
             <div class="swiper-pagination"></div>
-            <div class="swiper-button-prev !hidden sm:!flex"></div>
-            <div class="swiper-button-next !hidden sm:!flex"></div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
         </div>
         @else
         <div class="text-center py-12 border border-dashed border-gray-200 rounded-xl text-gray-400">
@@ -173,8 +173,30 @@
 
 @push('styles')
 <style>
-    .swiper-button-prev, .swiper-button-next { top: 40% !important; }
-    .swiper-button-prev::after, .swiper-button-next::after { font-size: 1.15rem !important; font-weight: bold; }
+    .berita-swiper .swiper-button-prev,
+    .berita-swiper .swiper-button-next {
+        top: 42% !important;
+        width: 36px;
+        height: 36px;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.92);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+        color: #0f766e !important;
+        transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .berita-swiper .swiper-button-prev:hover,
+    .berita-swiper .swiper-button-next:hover {
+        background: #ffffff;
+        transform: scale(1.06);
+    }
+    .berita-swiper .swiper-button-prev::after,
+    .berita-swiper .swiper-button-next::after {
+        font-size: 0.95rem !important;
+        font-weight: 700;
+    }
+    .berita-swiper.is-auto-gliding .swiper-wrapper {
+        transition-timing-function: linear !important;
+    }
 
     @media (max-width: 639px) {
         .berita-swiper {
@@ -182,10 +204,16 @@
             padding-left: 4px;
             padding-right: 4px;
         }
+        .berita-swiper .swiper-button-prev {
+            left: 4px !important;
+        }
+        .berita-swiper .swiper-button-next {
+            right: 4px !important;
+        }
         .berita-swiper .swiper-slide {
             transform: scale(0.88);
             opacity: 0.65;
-            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
             transform-origin: center center;
         }
         .berita-swiper .swiper-slide-active {
@@ -201,13 +229,24 @@
 <script>
     const beritaSwiperEl = document.querySelector('.berita-swiper');
     if (beritaSwiperEl) {
-        new Swiper(beritaSwiperEl, {
+        const slideCount = parseInt(beritaSwiperEl.dataset.count || '0', 10);
+        const autoSpeed = 4000;
+        const manualSpeed = 450;
+
+        beritaSwiperEl.classList.add('is-auto-gliding');
+
+        const beritaSwiper = new Swiper(beritaSwiperEl, {
             slidesPerView: 1.22,
             centeredSlides: true,
             spaceBetween: 12,
-            speed: 450,
-            loop: beritaSwiperEl.dataset.loop === 'true',
-            autoplay: { delay: 5000, disableOnInteraction: false },
+            speed: autoSpeed,
+            loop: slideCount > 3,
+            rewind: slideCount > 1 && slideCount <= 3,
+            autoplay: slideCount > 1 ? {
+                delay: 0,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+            } : false,
             pagination: { el: '.swiper-pagination', clickable: true },
             navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
             breakpoints: {
@@ -221,7 +260,26 @@
                     centeredSlides: false,
                     spaceBetween: 20,
                 },
-            }
+            },
+            on: {
+                touchStart(swiper) {
+                    beritaSwiperEl.classList.remove('is-auto-gliding');
+                    swiper.params.speed = manualSpeed;
+                },
+                transitionEnd(swiper) {
+                    if (!swiper.autoplay.paused) {
+                        beritaSwiperEl.classList.add('is-auto-gliding');
+                        swiper.params.speed = autoSpeed;
+                    }
+                },
+            },
+        });
+
+        beritaSwiperEl.querySelectorAll('.swiper-button-prev, .swiper-button-next').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                beritaSwiperEl.classList.remove('is-auto-gliding');
+                beritaSwiper.params.speed = manualSpeed;
+            });
         });
     }
 </script>
