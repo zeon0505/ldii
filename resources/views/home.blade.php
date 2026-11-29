@@ -244,7 +244,7 @@
             rewind: slideCount > 1 && slideCount <= 3,
             autoplay: slideCount > 1 ? {
                 delay: 0,
-                disableOnInteraction: false,
+                disableOnInteraction: true,
                 pauseOnMouseEnter: true,
             } : false,
             pagination: { el: '.swiper-pagination', clickable: true },
@@ -263,23 +263,21 @@
             },
             on: {
                 touchStart(swiper) {
-                    beritaSwiperEl.classList.remove('is-auto-gliding');
-                    swiper.params.speed = manualSpeed;
-                },
-                transitionEnd(swiper) {
-                    if (!swiper.autoplay.paused) {
-                        beritaSwiperEl.classList.add('is-auto-gliding');
-                        swiper.params.speed = autoSpeed;
-                    }
+                    stopAutoGlide(swiper);
                 },
             },
         });
 
-        beritaSwiperEl.querySelectorAll('.swiper-button-prev, .swiper-button-next').forEach((btn) => {
-            btn.addEventListener('click', () => {
-                beritaSwiperEl.classList.remove('is-auto-gliding');
-                beritaSwiper.params.speed = manualSpeed;
-            });
+        function stopAutoGlide(swiper) {
+            beritaSwiperEl.classList.remove('is-auto-gliding');
+            swiper.params.speed = manualSpeed;
+            if (swiper.autoplay && swiper.autoplay.running) {
+                swiper.autoplay.stop();
+            }
+        }
+
+        beritaSwiperEl.querySelectorAll('.swiper-button-prev, .swiper-button-next, .swiper-pagination').forEach((el) => {
+            el.addEventListener('click', () => stopAutoGlide(beritaSwiper));
         });
     }
 </script>
