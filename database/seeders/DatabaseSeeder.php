@@ -15,11 +15,12 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // Admin User
-        User::firstOrCreate(
-            ['email' => 'admin@ldii.com'],
+        User::where('email', 'admin@ldii.com')->delete();
+        User::updateOrCreate(
+            ['email' => 'dpdldiiwng2023@gmail.com'],
             [
                 'name' => 'Admin LDII',
-                'password' => bcrypt('password123'),
+                'password' => bcrypt('dpdldiiwng354'),
             ]
         );
 

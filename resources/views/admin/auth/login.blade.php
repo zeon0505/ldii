@@ -37,7 +37,7 @@
                     <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">📧 Email</label>
                     <input type="email" id="email" name="email" value="{{ old('email') }}"
                            required autofocus
-                           placeholder="admin@ldii.com"
+                           placeholder="Email"
                            class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-gray-700 focus:outline-none focus:border-teal-500 transition-colors">
                 </div>
 
